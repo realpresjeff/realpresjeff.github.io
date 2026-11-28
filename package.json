@@ -1,7 +1,7 @@
 {
     "name": "realpresjeff",
     "version": "0.0.1",
-    "description": "",
+    "description": "The 5th and 6th great-grandson of Thomas Jefferson, President of the USA.",
     "scripts": {
         "start": "npm run compile && npx tsx server.ts",
         "compile": "bash compile.sh",
@@ -13,7 +13,7 @@
         "Node.js",
         "website"
     ],
-    "author": "Prince Ashton James Snow Morris Jefferson",
+    "author": "Ashton Morris",
     "license": "MIT",
     "devDependencies": {
         "gh-pages": "^6.2.0",
