@@ -75,6 +75,34 @@
                 width: 100%;
             }
         }
+
+
+        .children-table {
+            width: 95%;
+            margin: 10px auto 20px auto;
+            border-collapse: collapse;
+            background-color: #fff;
+            box-shadow: none;
+        }
+
+        .children-table th {
+            background-color: #495057;
+            color: white;
+            font-size: 12px;
+        }
+
+        .children-table td {
+            font-size: 13px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .children-table tr:nth-child(even) {
+            background-color: #f8f9fa;
+        }
+
+        .children-table tr:hover {
+            background-color: #e9f2ff;
+        }
     </style>
 </head>
 
@@ -94,27 +122,64 @@
             </tr>
         </thead>
 
+
         <tbody>
             <tr>
                 <td>Ashton Morris Snow Jefferson</td>
                 <td>33</td>
                 <td>Greater NY area</td>
                 <td>African-American, British, Indian, Irish, Jewish, Native American</td>
-                <td>Verifiable links to <a
-                        href="https://famouskin.com/famous-kin-menu.php?name=5818+thomas+jefferson">English, French,
-                        Italian, Irish, Spanish (Galicia, Castille through the Italian House Ivrea), Jerusalem (through
-                        the English House of Plantagenet)</a> and <a
-                        href="https://cameroontraveler.com/2013/05/05/from-royalty-to-captive-and-back-to-cameroon/">Cameroonian</a>
-                    royal families;
-                    direct
-                    descendant of
-                    Thomas Jefferson, 3rd President of the USA. Documentable sperm bank experience. <a
-                        href="https://xtravanillasoftware.github.io/presidentialtypescript/">Work history as a Software
-                        Engineer</a>
+                <td>
+                    Verifiable links to
+                    <a href="https://famouskin.com/famous-kin-menu.php?name=5818+thomas+jefferson">
+                        English, French, Italian, Irish, Spanish and Jerusalem royal families
+                    </a>
+                    and
+                    <a href="https://cameroontraveler.com/2013/05/05/from-royalty-to-captive-and-back-to-cameroon/">
+                        Cameroonian royal families
+                    </a>;
+                    direct descendant of Thomas Jefferson, 3rd President of the USA.
+                    Documentable sperm bank experience.
+                    <a href="https://xtravanillasoftware.github.io/presidentialtypescript/">
+                        Work history as a Software Engineer
+                    </a>
                 </td>
                 <td>Yes</td>
             </tr>
+
+            <!-- Donor Children Subtable -->
+            <tr>
+                <td colspan="6">
+                    <h3>Donor Children</h3>
+
+                    <table class="children-table">
+                        <thead>
+                            <tr>
+                                <th>Child ID</th>
+                                <th>Name</th>
+                                <th>Date of Birth</th>
+                                <th>Gender</th>
+                                <th>Location</th>
+                                <th>Contact Status</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            <!-- Add donor children here -->
+                            <tr>
+                                <td>001</td>
+                                <td>—</td>
+                                <td>—</td>
+                                <td>—</td>
+                                <td>—</td>
+                                <td>—</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </td>
+            </tr>
         </tbody>
+
     </table>
 
 </body>
