@@ -1289,7 +1289,7 @@
             priorities of descendant families.</p>
           <div class="involved-actions"><a class="button" href="#contact">Contact the foundation ↗</a><a class="button"
               style="background:transparent;color:var(--forest)"
-              href="mailto:info@thomasjeffersonfamilyfoundation.org?subject=Foundation%20inquiry">Send an email</a>
+              href="mailto:tjfamilyfoundation@gmail.com?subject=Foundation%20inquiry">Send an email</a>
           </div>
         </div>
         <div class="involved-panel">
@@ -1299,10 +1299,7 @@
             enslaved by Thomas Jefferson and the wider Jefferson family. Potential uses include genealogical research
             assistance, access to historical records, preservation of family materials, educational opportunities, and
             other descendant-support initiatives consistent with the foundation’s charitable purposes.</p>
-          <p>Before accepting contributions, publish the foundation's verified legal name, current tax-exempt status,
-            official mailing address, donation-processing details, and gift acceptance policies. Donors should be able
-            to understand how contributions will be used and who is responsible for the organization.</p>
-          <p><strong>Donation link:</strong> [donation link]</p>
+          <!-- <p><strong>Donation link:</strong> [donation link]</p> -->
         </div>
       </div>
     </section>
@@ -1317,7 +1314,7 @@
             family records, document the lives of enslaved ancestors, and create educational opportunities for
             descendant families. Gifts should be handled transparently and used in accordance with the foundation’s
             verified charitable purposes and gift policies.</p>
-          <div class="donate-points"><strong>Giving with confidence</strong><br>[tax-exempt status]</div>
+          <!-- <div class="donate-points"><strong>Giving with confidence</strong><br>[tax-exempt status]</div> -->
         </div>
         <div class="donate-form">
           <h3>Donation interest form</h3>
@@ -1390,7 +1387,7 @@
           ancestors, requests to collaborate, or ideas about descendant support. Researchers and potential partners are
           also welcome to get in touch.</p>
         <div class="contact-details"><strong>General inquiries</strong><br><a
-            href="mailto:info@thomasjeffersonfamilyfoundation.org">info@thomasjeffersonfamilyfoundation.org</a><br><span
+            href="mailto:tjfamilyfoundation@gmail.com">tjfamilyfoundation@gmail.com</a><br><span
             style="color:var(--muted)">Replace this sample address if it is not the foundation's active inbox.</span>
         </div>
       </div>
@@ -1420,7 +1417,7 @@
       <div class="footer-col"><strong>Explore</strong><a href="#about">About the foundation</a><a href="#programs">Areas
           of focus</a><a href="#history">Historical perspective</a><a href="#involved">Get involved</a></div>
       <div class="footer-col"><strong>Connect</strong><a href="#contact">Contact</a><a
-          href="mailto:info@thomasjeffersonfamilyfoundation.org">Email the foundation</a><a href="#involved">Support the
+          href="mailto:tjfamilyfoundation@gmail.com">Email the foundation</a><a href="#involved">Support the
           mission</a></div>
     </div>
     <div class="footer-bottom"><span>© <span id="year"></span> Thomas Jefferson Family Foundation. All rights
@@ -1468,7 +1465,7 @@
       const body = encodeURIComponent(
         `Name: ${data.get('donorName')}\nEmail: ${data.get('donorEmail')}\nIntended amount: $${amount} USD\nFrequency: ${data.get('frequency')}\nArea: ${data.get('purpose')}\n\nMessage: ${data.get('donorNote') || ''}\n\nPlease provide the foundation's verified secure giving instructions.`
       );
-      window.location.href = `mailto:info@thomasjeffersonfamilyfoundation.org?subject=${subject}&body=${body}`;
+      window.location.href = `mailto:tjfamilyfoundation@gmail.com?subject=${subject}&body=${body}`;
     });
 
     document.querySelector('#contact-form').addEventListener('submit', event => {
@@ -1476,7 +1473,7 @@
       const data = new FormData(event.currentTarget);
       const subject = encodeURIComponent(data.get('subject'));
       const body = encodeURIComponent(`Name: ${data.get('name')}\nEmail: ${data.get('email')}\n\n${data.get('message')}`);
-      window.location.href = `mailto:info@thomasjeffersonfamilyfoundation.org?subject=${subject}&body=${body}`;
+      window.location.href = `mailto:tjfamilyfoundation@gmail.com?subject=${subject}&body=${body}`;
     });
   </script>
 </body>
