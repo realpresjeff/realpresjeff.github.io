@@ -1,0 +1,1487 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#142d27">
+  <meta name="description"
+    content="The Thomas Jefferson Family Foundation supports descendants of people enslaved by Thomas Jefferson and the wider Jefferson family through descendant-centered resources, genealogy, research, and education.">
+  <title>Thomas Jefferson Family Foundation | Descendant Support. Genealogy. History.</title>
+  <style>
+    :root {
+      --ink: #18251f;
+      --forest: #18382f;
+      --forest-2: #244b3e;
+      --gold: #b99558;
+      --cream: #f7f5ef;
+      --paper: #fffefa;
+      --muted: #68736c;
+      --line: #e5e2d8;
+      --serif: Georgia, "Times New Roman", serif;
+      --sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --shadow: 0 20px 60px rgba(20, 39, 31, .11);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: var(--sans);
+      line-height: 1.65;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    .skip {
+      position: absolute;
+      left: -9999px;
+      top: 1rem;
+      z-index: 99;
+      background: white;
+      padding: .8rem 1rem;
+    }
+
+    .skip:focus {
+      left: 1rem;
+    }
+
+    .topline {
+      height: 5px;
+      background: linear-gradient(90deg, var(--gold), #d5c29b, var(--forest));
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255, 254, 250, .94);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(229, 226, 216, .8);
+    }
+
+    .nav-wrap {
+      max-width: 1200px;
+      margin: auto;
+      padding: 0 28px;
+      min-height: 88px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      text-decoration: none;
+      min-width: 250px;
+    }
+
+    .seal {
+      width: 48px;
+      height: 48px;
+      border: 1px solid var(--gold);
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      color: var(--gold);
+      font-family: var(--serif);
+      font-size: 22px;
+      position: relative;
+    }
+
+    .seal:before {
+      content: "";
+      position: absolute;
+      inset: 4px;
+      border: 1px solid rgba(185, 149, 88, .5);
+      border-radius: 50%;
+    }
+
+    .brand-name {
+      font-family: var(--serif);
+      font-size: 17px;
+      line-height: 1.12;
+      letter-spacing: -.2px;
+    }
+
+    .brand-name small {
+      display: block;
+      margin-top: 5px;
+      color: var(--muted);
+      font: 9px var(--sans);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 27px;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #45534b;
+      font-size: 12px;
+      font-weight: 650;
+      letter-spacing: .5px;
+    }
+
+    nav a:hover {
+      color: var(--gold);
+    }
+
+    .nav-cta,
+    .button {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      gap: 9px;
+      border: 1px solid var(--forest);
+      background: var(--forest);
+      color: white;
+      padding: 13px 19px;
+      text-decoration: none;
+      font-size: 11px;
+      font-weight: 750;
+      letter-spacing: 1.1px;
+      text-transform: uppercase;
+      transition: .2s ease;
+    }
+
+    .nav-cta:hover,
+    .button:hover {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: #15251e;
+      transform: translateY(-1px);
+    }
+
+    .menu-toggle {
+      display: none;
+      border: 1px solid var(--line);
+      background: transparent;
+      padding: 9px 12px;
+      color: var(--forest);
+      font-size: 12px;
+    }
+
+    .hero {
+      background: var(--forest);
+      color: #fff;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .hero:before {
+      content: "";
+      position: absolute;
+      width: 650px;
+      height: 650px;
+      border: 1px solid rgba(214, 190, 145, .17);
+      border-radius: 50%;
+      right: -120px;
+      top: -245px;
+      box-shadow: 0 0 0 48px rgba(255, 255, 255, .018), 0 0 0 96px rgba(255, 255, 255, .018);
+    }
+
+    .hero:after {
+      content: "TJ";
+      position: absolute;
+      right: 8%;
+      bottom: -115px;
+      font: 390px/.9 var(--serif);
+      color: rgba(255, 255, 255, .035);
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      max-width: 1200px;
+      margin: auto;
+      padding: 112px 28px 118px;
+      display: grid;
+      grid-template-columns: 1.12fr .88fr;
+      gap: 70px;
+      align-items: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .eyebrow {
+      color: var(--gold);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 2.8px;
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .eyebrow:before {
+      content: "";
+      width: 34px;
+      height: 1px;
+      background: var(--gold);
+    }
+
+    h1,
+    h2,
+    h3 {
+      font-family: var(--serif);
+      font-weight: 400;
+    }
+
+    h1 {
+      font-size: clamp(46px, 5.8vw, 76px);
+      line-height: 1.02;
+      letter-spacing: -2.1px;
+      margin: 24px 0;
+      max-width: 680px;
+    }
+
+    h1 em {
+      color: #d7c39c;
+      font-style: italic;
+    }
+
+    .hero-copy {
+      max-width: 570px;
+      color: #d6dfd9;
+      font-size: 16px;
+      line-height: 1.85;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-top: 34px;
+    }
+
+    .button.gold {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: #17271f;
+    }
+
+    .button.outline {
+      background: transparent;
+      border-color: rgba(255, 255, 255, .45);
+      color: white;
+    }
+
+    .button.outline:hover {
+      background: white;
+      border-color: white;
+      color: var(--forest);
+    }
+
+    .hero-art {
+      min-height: 390px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .portrait-frame {
+      width: min(100%, 390px);
+      aspect-ratio: 4 / 4.6;
+      border: 1px solid rgba(215, 195, 156, .65);
+      padding: 13px;
+      position: relative;
+      transform: rotate(1.5deg);
+    }
+
+    .portrait-inner {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(145deg, rgba(10, 25, 20, .08), rgba(10, 25, 20, .72)), url('https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1100&q=85') center/cover;
+      display: flex;
+      align-items: end;
+      padding: 25px;
+    }
+
+    .portrait-caption {
+      color: white;
+      max-width: 250px;
+    }
+
+    .portrait-caption span {
+      display: block;
+      color: #d7c39c;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-size: 9px;
+      margin-bottom: 7px;
+    }
+
+    .portrait-caption strong {
+      font: 25px var(--serif);
+    }
+
+    .hero-note {
+      position: absolute;
+      bottom: 12px;
+      left: -25px;
+      background: var(--paper);
+      color: var(--forest);
+      padding: 17px 20px;
+      box-shadow: var(--shadow);
+      max-width: 205px;
+      font: italic 17px/1.3 var(--serif);
+    }
+
+    .hero-note small {
+      display: block;
+      color: var(--muted);
+      font: 9px var(--sans);
+      letter-spacing: 1.3px;
+      text-transform: uppercase;
+      margin-top: 8px;
+    }
+
+    .trust-strip {
+      border-bottom: 1px solid var(--line);
+      background: var(--cream);
+    }
+
+    .trust-inner {
+      max-width: 1200px;
+      margin: auto;
+      padding: 25px 28px;
+      display: flex;
+      justify-content: space-between;
+      gap: 25px;
+      flex-wrap: wrap;
+    }
+
+    .trust-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: #4e5d54;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .6px;
+      text-transform: uppercase;
+    }
+
+    .trust-icon {
+      color: var(--gold);
+      font: 22px var(--serif);
+    }
+
+    section {
+      scroll-margin-top: 95px;
+    }
+
+    .section {
+      max-width: 1200px;
+      margin: auto;
+      padding: 100px 28px;
+    }
+
+    .section-head {
+      max-width: 680px;
+      margin-bottom: 48px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(36px, 4vw, 52px);
+      line-height: 1.1;
+      letter-spacing: -1px;
+      margin: 18px 0;
+    }
+
+    .section-head p {
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .mission-grid {
+      display: grid;
+      grid-template-columns: .9fr 1.1fr;
+      gap: 85px;
+      align-items: start;
+    }
+
+    .mission-aside {
+      background: var(--cream);
+      padding: 38px;
+      border-top: 3px solid var(--gold);
+    }
+
+    .mission-aside .big-quote {
+      font: 28px/1.35 var(--serif);
+      color: var(--forest);
+    }
+
+    .mission-aside p {
+      color: var(--muted);
+      font-size: 12px;
+      margin-bottom: 0;
+    }
+
+    .mission-content h3 {
+      font-size: 31px;
+      line-height: 1.2;
+      margin: 0 0 20px;
+    }
+
+    .mission-content p {
+      color: #647067;
+      font-size: 15px;
+    }
+
+    .pillars {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-top: 35px;
+    }
+
+    .pillar {
+      border-top: 1px solid var(--line);
+      padding-top: 18px;
+    }
+
+    .pillar b {
+      color: var(--gold);
+      font: 24px var(--serif);
+    }
+
+    .pillar h4 {
+      font: 21px var(--serif);
+      margin: 8px 0;
+    }
+
+    .pillar p {
+      font-size: 12px;
+      margin: 0;
+    }
+
+    .programs {
+      background: var(--cream);
+    }
+
+    .program-grid {
+      max-width: 1200px;
+      margin: auto;
+      padding: 100px 28px;
+    }
+
+    .program-cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .program-card {
+      background: var(--paper);
+      min-height: 330px;
+      padding: 30px;
+      border: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      transition: .25s;
+    }
+
+    .program-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow);
+    }
+
+    .program-number {
+      color: var(--gold);
+      font: 30px var(--serif);
+    }
+
+    .program-card h3 {
+      font-size: 27px;
+      line-height: 1.15;
+      margin: 23px 0 13px;
+    }
+
+    .program-card p {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .program-card a {
+      margin-top: auto;
+      color: var(--forest);
+      text-transform: uppercase;
+      font-size: 10px;
+      letter-spacing: 1.2px;
+      font-weight: 800;
+      text-decoration: none;
+      padding-top: 22px;
+    }
+
+    .program-card a:hover {
+      color: var(--gold);
+    }
+
+    .history-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 70px;
+      align-items: center;
+    }
+
+    .history-image {
+      min-height: 440px;
+      background: linear-gradient(0deg, rgba(17, 39, 31, .2), rgba(17, 39, 31, .02)), url('https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1200&q=85') center/cover;
+      position: relative;
+    }
+
+    .history-image:after {
+      content: "A legacy is carried forward.";
+      position: absolute;
+      bottom: 22px;
+      left: 22px;
+      color: white;
+      font: italic 24px var(--serif);
+    }
+
+    .history-copy h2 {
+      font-size: clamp(36px, 4vw, 50px);
+      line-height: 1.1;
+      margin: 18px 0;
+    }
+
+    .history-copy p {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .text-link {
+      display: inline-block;
+      margin-top: 17px;
+      color: var(--forest);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      text-decoration: none;
+      border-bottom: 1px solid var(--gold);
+      padding-bottom: 6px;
+    }
+
+    .impact {
+      background: var(--forest);
+      color: white;
+    }
+
+    .impact-inner {
+      max-width: 1200px;
+      margin: auto;
+      padding: 82px 28px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+
+    .impact h2 {
+      font-size: clamp(36px, 4vw, 50px);
+      line-height: 1.1;
+      margin: 17px 0;
+    }
+
+    .impact p {
+      color: #cbd7d0;
+      font-size: 14px;
+    }
+
+    .impact-statement {
+      border-left: 1px solid var(--gold);
+      padding: 10px 0 10px 35px;
+      font: italic 27px/1.4 var(--serif);
+      color: #e3d5b8;
+    }
+
+    .get-involved {
+      background: var(--cream);
+    }
+
+    .involved-inner {
+      max-width: 1200px;
+      margin: auto;
+      padding: 95px 28px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 70px;
+      align-items: center;
+    }
+
+    .involved-inner h2 {
+      font-size: clamp(36px, 4vw, 50px);
+      line-height: 1.1;
+      margin: 16px 0;
+    }
+
+    .involved-inner p {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .involved-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 25px;
+    }
+
+    .involved-panel {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      padding: 34px;
+    }
+
+    .involved-panel h3 {
+      font-size: 25px;
+      margin: 0 0 12px;
+    }
+
+    .involved-panel p {
+      font-size: 12px;
+    }
+
+    .donate-section {
+      background: #f7f5ef;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .donate-inner {
+      max-width: 1200px;
+      margin: auto;
+      padding: 92px 28px;
+      display: grid;
+      grid-template-columns: .9fr 1.1fr;
+      gap: 70px;
+      align-items: start;
+    }
+
+    .donate-copy h2 {
+      font-size: clamp(36px, 4vw, 50px);
+      line-height: 1.1;
+      margin: 18px 0;
+    }
+
+    .donate-copy p {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .donate-points {
+      margin-top: 28px;
+      padding-top: 20px;
+      border-top: 1px solid var(--line);
+      color: #56645b;
+      font-size: 12px;
+    }
+
+    .donate-form {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      padding: 34px;
+      box-shadow: var(--shadow);
+    }
+
+    .donate-form h3 {
+      font-size: 27px;
+      margin: 0 0 5px;
+    }
+
+    .donate-form .intro {
+      color: var(--muted);
+      font-size: 12px;
+      margin: 0 0 24px;
+    }
+
+    .amount-options {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 9px;
+      margin: 9px 0 18px;
+    }
+
+    .amount-option {
+      position: relative;
+    }
+
+    .amount-option input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .amount-option span {
+      display: block;
+      border: 1px solid var(--line);
+      background: var(--cream);
+      text-align: center;
+      padding: 12px 5px;
+      font-size: 13px;
+      font-weight: 750;
+      cursor: pointer;
+    }
+
+    .amount-option input:checked+span {
+      background: var(--forest);
+      border-color: var(--forest);
+      color: white;
+    }
+
+    .amount-option input:focus-visible+span {
+      outline: 2px solid var(--gold);
+      outline-offset: 3px;
+    }
+
+    .amount-controls {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: -8px;
+      margin-bottom: 12px;
+    }
+
+    .clear-amount {
+      border: 0;
+      padding: 4px 0;
+      background: transparent;
+      color: var(--muted);
+      font: inherit;
+      font-size: 12px;
+      text-decoration: underline;
+      cursor: pointer;
+    }
+
+    .clear-amount:hover {
+      color: var(--forest);
+    }
+
+    .donate-form .contact-form {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .donate-form .form-note {
+      margin-top: 4px;
+    }
+
+    .donate-form .button {
+      cursor: pointer;
+    }
+
+    @media (max-width: 850px) {
+      .donate-inner {
+        grid-template-columns: 1fr;
+        gap: 35px;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .donate-inner {
+        padding: 70px 20px;
+      }
+
+      .donate-form {
+        padding: 23px;
+      }
+
+      .donate-form .contact-form {
+        grid-template-columns: 1fr;
+      }
+
+      .donate-form .field.full,
+      .donate-form .form-note {
+        grid-column: auto;
+      }
+
+      .amount-options {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .contact {
+      max-width: 1200px;
+      margin: auto;
+      padding: 90px 28px;
+      display: grid;
+      grid-template-columns: .8fr 1.2fr;
+      gap: 70px;
+    }
+
+    .contact h2 {
+      font-size: 43px;
+      line-height: 1.1;
+      margin: 15px 0;
+    }
+
+    .contact p {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .contact-details {
+      border-top: 1px solid var(--line);
+      margin-top: 26px;
+      padding-top: 18px;
+      font-size: 12px;
+    }
+
+    .contact-form {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 15px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .field.full {
+      grid-column: 1/-1;
+    }
+
+    label {
+      font-size: 10px;
+      color: #4d5b52;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    input,
+    textarea {
+      border: 1px solid var(--line);
+      background: var(--cream);
+      padding: 13px 14px;
+      font: 13px var(--sans);
+      color: var(--ink);
+      border-radius: 0;
+    }
+
+    input:focus,
+    textarea:focus {
+      outline: 2px solid rgba(185, 149, 88, .35);
+      border-color: var(--gold);
+    }
+
+    textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    .form-note {
+      grid-column: 1/-1;
+      color: var(--muted);
+      font-size: 10px;
+    }
+
+    footer {
+      background: #10271f;
+      color: #dce4df;
+    }
+
+    .footer-main {
+      max-width: 1200px;
+      margin: auto;
+      padding: 58px 28px 42px;
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr;
+      gap: 55px;
+    }
+
+    .footer-brand {
+      font: 24px var(--serif);
+      color: white;
+    }
+
+    .footer-main p {
+      color: #aabbb1;
+      font-size: 11px;
+      max-width: 330px;
+    }
+
+    .footer-col strong {
+      display: block;
+      color: #d6c39e;
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      margin-bottom: 15px;
+    }
+
+    .footer-col a {
+      display: block;
+      color: #c1cec6;
+      font-size: 11px;
+      text-decoration: none;
+      margin: 9px 0;
+    }
+
+    .footer-col a:hover {
+      color: white;
+    }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255, 255, 255, .12);
+      max-width: 1200px;
+      margin: auto;
+      padding: 19px 28px;
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      color: #91a49a;
+      font-size: 10px;
+      flex-wrap: wrap;
+    }
+
+    .disclaimer {
+      color: #9eb0a5;
+      max-width: 1200px;
+      margin: auto;
+      padding: 0 28px 28px;
+      font-size: 10px;
+    }
+
+    @media (max-width: 850px) {
+      .nav-wrap {
+        min-height: 76px;
+      }
+
+      .menu-toggle {
+        display: block;
+      }
+
+      nav {
+        display: none;
+        position: absolute;
+        top: 76px;
+        left: 0;
+        right: 0;
+        background: var(--paper);
+        border-bottom: 1px solid var(--line);
+        padding: 20px 28px 25px;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 18px;
+      }
+
+      nav.open {
+        display: flex;
+      }
+
+      .nav-cta {
+        display: none;
+      }
+
+      .hero-inner,
+      .mission-grid,
+      .history-grid,
+      .impact-inner,
+      .involved-inner,
+      .contact {
+        grid-template-columns: 1fr;
+        gap: 42px;
+      }
+
+      .hero-inner {
+        padding-top: 75px;
+        padding-bottom: 75px;
+      }
+
+      .hero-art {
+        min-height: 340px;
+      }
+
+      .portrait-frame {
+        max-width: 330px;
+      }
+
+      .hero-note {
+        left: 0;
+      }
+
+      .program-cards {
+        grid-template-columns: 1fr;
+      }
+
+      .program-card {
+        min-height: 260px;
+      }
+
+      .pillars {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+
+      .footer-main {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .footer-main>div:first-child {
+        grid-column: 1/-1;
+      }
+    }
+
+    @media (max-width: 520px) {
+
+      .nav-wrap,
+      .hero-inner,
+      .section,
+      .program-grid,
+      .impact-inner,
+      .involved-inner,
+      .contact,
+      .footer-main {
+        padding-left: 20px;
+        padding-right: 20px;
+      }
+
+      .brand {
+        min-width: 0;
+      }
+
+      .brand-name {
+        font-size: 14px;
+      }
+
+      .seal {
+        width: 42px;
+        height: 42px;
+      }
+
+      h1 {
+        font-size: 47px;
+      }
+
+      .trust-inner {
+        padding: 20px;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .trust-item {
+        font-size: 9px;
+      }
+
+      .section,
+      .program-grid,
+      .contact {
+        padding-top: 70px;
+        padding-bottom: 70px;
+      }
+
+      .mission-aside,
+      .involved-panel {
+        padding: 25px;
+      }
+
+      .contact-form {
+        grid-template-columns: 1fr;
+      }
+
+      .field.full,
+      .form-note {
+        grid-column: auto;
+      }
+
+      .footer-main {
+        grid-template-columns: 1fr 1fr;
+        gap: 30px 18px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="topline"></div>
+  <header class="site-header">
+    <div class="nav-wrap">
+      <a class="brand" href="#home" aria-label="Thomas Jefferson Family Foundation home">
+        <span class="seal" aria-hidden="true">TJ</span>
+        <span class="brand-name">Thomas Jefferson<br>Family Foundation<small>Descendant Support · Genealogy ·
+            History</small></span>
+      </a>
+      <button class="menu-toggle" aria-expanded="false" aria-controls="primary-nav">MENU</button>
+      <nav id="primary-nav" aria-label="Main navigation">
+        <a href="#about">ABOUT</a><a href="#programs">OUR WORK</a><a href="#history">HISTORY</a><a href="#involved">GET
+          INVOLVED</a><a href="#donate">DONATE</a><a href="#contact">CONTACT</a>
+      </nav>
+      <a class="nav-cta" href="#donate">Donate&nbsp; ↗</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="home">
+      <div class="hero-inner">
+        <div>
+          <div class="eyebrow">Thomas Jefferson Family Foundation</div>
+          <h1>Honoring our ancestors.<br><em>Supporting their descendants.</em></h1>
+          <p class="hero-copy">The Thomas Jefferson Family Foundation exists to support descendants of people who were
+            enslaved by Thomas Jefferson and the wider Jefferson family. We work to help descendants explore their
+            family histories, access genealogical resources, preserve ancestral stories, and build opportunities for
+            future generations.</p>
+          <div class="hero-actions">
+            <a class="button gold" href="#about">Our mission <span>↗</span></a>
+            <a class="button outline" href="#donate">Make a donation</a>
+          </div>
+        </div>
+        <div class="hero-art" aria-label="Landscape representing history and heritage">
+          <div class="portrait-frame">
+            <div class="portrait-inner">
+              <div class="portrait-caption"><span>For descendants and generations to come</span><strong>Remembering our
+                  ancestors. Investing in their descendants.</strong></div>
+            </div>
+          </div>
+          <div class="hero-note">“Their stories deserve to be found, remembered, and carried forward.”<small>Our guiding
+              purpose</small></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="trust-strip">
+      <div class="trust-inner">
+        <div class="trust-item"><span class="trust-icon">✳</span> Descendant support</div>
+        <div class="trust-item"><span class="trust-icon">⌂</span> Genealogy &amp; family history</div>
+        <div class="trust-item"><span class="trust-icon">◇</span> Educational opportunity</div>
+        <div class="trust-item"><span class="trust-icon">✧</span> Ancestral remembrance</div>
+      </div>
+    </div>
+
+    <section class="section" id="about">
+      <div class="mission-grid">
+        <div class="mission-aside">
+          <div class="eyebrow">Our purpose</div>
+          <div class="big-quote">“The descendants of enslaved people deserve the resources, recognition, and opportunity
+            to understand and carry forward their family histories.”</div>
+          <p>Thomas Jefferson Family Foundation</p>
+        </div>
+        <div class="mission-content">
+          <div class="eyebrow">About the foundation</div>
+          <h3>Supporting descendants, recovering family histories, and creating opportunities for future generations.
+          </h3>
+          <p>The Thomas Jefferson Family Foundation is dedicated to supporting descendants of people enslaved by Thomas
+            Jefferson and members of the wider Jefferson family. Our purpose is to help descendants research their
+            ancestry, connect with the historical record, preserve family knowledge, and pursue opportunities that
+            strengthen their families and communities.</p>
+          <p>For generations, the histories of enslaved people and their descendants have been fragmented across
+            archives, census records, plantation documents, oral histories, and family collections. We aim to help
+            descendants navigate those sources, document their lineages, preserve their ancestors’ experiences, and
+            ensure that their stories are part of the historical record. We approach this work with respect, sound
+            genealogical methods, and an understanding that each family’s needs and history are distinct.</p>
+          <div class="pillars">
+            <div class="pillar"><b>01</b>
+              <h4>Support</h4>
+              <p>Center descendants and work toward meaningful resources, assistance, and opportunities.</p>
+            </div>
+            <div class="pillar"><b>02</b>
+              <h4>Research</h4>
+              <p>Support genealogy and careful historical research into enslaved ancestors and descendant family lines.
+              </p>
+            </div>
+            <div class="pillar"><b>03</b>
+              <h4>Remember</h4>
+              <p>Preserve family stories and make descendants’ histories visible to future generations.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="programs" id="programs">
+      <div class="program-grid">
+        <div class="section-head">
+          <div class="eyebrow">Areas of focus</div>
+          <h2>Putting descendant support into action.</h2>
+          <p>Our work is intended to respond to the needs of descendants and families. The areas below describe the
+            foundation’s program priorities; specific services, eligibility requirements, and assistance will be
+            developed and published as programs are established.</p>
+        </div>
+        <div class="program-cards">
+          <article class="program-card"><span class="program-number">01 / DESCENDANT RESOURCES</span>
+            <h3>Support for descendants</h3>
+            <p>Develop resources and support initiatives that respond to descendants’ needs, help families navigate
+              historical barriers, and expand access to information and opportunities.</p><a href="#contact">Discuss
+              descendant support ↗</a>
+          </article>
+          <article class="program-card"><span class="program-number">02 / GENEALOGY</span>
+            <h3>Genealogy &amp; family research</h3>
+            <p>Help descendants investigate family lineages through archival records, census materials, wills, deeds,
+              court documents, oral histories, and other reliable sources.</p><a href="#contact">Share a research
+              inquiry ↗</a>
+          </article>
+          <article class="program-card"><span class="program-number">03 / EDUCATION &amp; LEGACY</span>
+            <h3>Education &amp; ancestral preservation</h3>
+            <p>Promote learning opportunities, preserve descendant family stories, and make the history of enslaved
+              ancestors and their descendants more accessible to the public.</p><a href="#contact">Explore this focus
+              ↗</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="history">
+      <div class="history-grid">
+        <div class="history-image" role="img" aria-label="Historic landscape"></div>
+        <div class="history-copy">
+          <div class="eyebrow">The history we confront</div>
+          <h2>The history of slavery does not end with emancipation.</h2>
+          <p>Thomas Jefferson’s life and legacy are inseparable from the people he enslaved and the families whose lives
+            were shaped by slavery at Monticello and across the wider Jefferson family. Their descendants carry
+            histories that continue across generations. Understanding this legacy means looking beyond prominent names
+            to the people whose labor, knowledge, relationships, and experiences were too often excluded from
+            traditional accounts.</p>
+          <p>Our approach combines descendant-centered work with rigorous genealogy and historical inquiry. We seek to
+            consult original sources, distinguish documented facts from family tradition and interpretation, respect
+            privacy, and recognize that genealogical conclusions can be complicated or uncertain. Descendants should be
+            active participants in how their family histories are researched, described, and shared.</p>
+          <a class="text-link" href="#contact">Connect with the foundation ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="impact">
+      <div class="impact-inner">
+        <div>
+          <div class="eyebrow">Our commitment</div>
+          <h2>Descendant histories deserve recognition—and descendants deserve support.</h2>
+          <p>We aim to turn historical research into practical value: helping descendants find records, understand
+            family connections, preserve ancestral stories, and identify educational and other opportunities. Our work
+            begins with listening to descendants and respecting the priorities they set for their families.</p>
+        </div>
+        <div class="impact-statement">“Remembering those who were enslaved must include supporting the generations who
+          came after them.”</div>
+      </div>
+    </section>
+
+    <section class="get-involved" id="involved">
+      <div class="involved-inner">
+        <div>
+          <div class="eyebrow">Take part</div>
+          <h2>Stand with descendants and their families.</h2>
+          <p>Descendants, genealogists, historians, archivists, educators, and supporters can help advance this mission.
+            You can share family knowledge, contribute research skills, help locate records, support descendant-centered
+            programs, or make a financial contribution. We welcome collaboration grounded in respect, accuracy, and the
+            priorities of descendant families.</p>
+          <div class="involved-actions"><a class="button" href="#contact">Contact the foundation ↗</a><a class="button"
+              style="background:transparent;color:var(--forest)"
+              href="mailto:info@thomasjeffersonfamilyfoundation.org?subject=Foundation%20inquiry">Send an email</a>
+          </div>
+        </div>
+        <div class="involved-panel">
+          <div class="eyebrow">Support &amp; stewardship</div>
+          <h3>Resources for descendant-centered work.</h3>
+          <p>Contributions are intended to help advance the foundation’s mission of supporting descendants of people
+            enslaved by Thomas Jefferson and the wider Jefferson family. Potential uses include genealogical research
+            assistance, access to historical records, preservation of family materials, educational opportunities, and
+            other descendant-support initiatives consistent with the foundation’s charitable purposes.</p>
+          <p>Before accepting contributions, publish the foundation's verified legal name, current tax-exempt status,
+            official mailing address, donation-processing details, and gift acceptance policies. Donors should be able
+            to understand how contributions will be used and who is responsible for the organization.</p>
+          <p><strong>Donation link:</strong> Add your verified donation platform URL here once established. This preview
+            intentionally does not process payments.</p>
+        </div>
+      </div>
+    </section>
+
+
+    <section class="donate-section" id="donate">
+      <div class="donate-inner">
+        <div class="donate-copy">
+          <div class="eyebrow">Make a contribution</div>
+          <h2>Help support the descendants and preserve their family histories.</h2>
+          <p>Your support can help build resources for descendants, advance genealogical research, locate and preserve
+            family records, document the lives of enslaved ancestors, and create educational opportunities for
+            descendant families. Gifts should be handled transparently and used in accordance with the foundation’s
+            verified charitable purposes and gift policies.</p>
+          <div class="donate-points"><strong>Giving with confidence</strong><br>Publish verified tax-exempt status, the
+            foundation’s legal name, privacy practices, and a clear explanation of how gifts support descendant-centered
+            programs before accepting donations.</div>
+        </div>
+        <div class="donate-form">
+          <h3>Donation interest form</h3>
+          <p class="intro">Choose an intended contribution and share your contact details. This form prepares an email
+            to the foundation; it does not charge a card or transfer funds.</p>
+          <form id="donation-form" class="contact-form">
+            <div class="field full">
+              <label>Choose an amount (USD)</label>
+              <div class="amount-options">
+                <label class="amount-option"><input type="radio" name="amount" value="25"><span>$25</span></label>
+                <label class="amount-option"><input type="radio" name="amount" value="50"><span>$50</span></label>
+                <label class="amount-option"><input type="radio" name="amount" value="100"><span>$100</span></label>
+                <label class="amount-option"><input type="radio" name="amount" value="250"><span>$250</span></label>
+              </div>
+              <div class="amount-controls"><button class="clear-amount" id="clear-amount" type="button">Clear selected
+                  amount</button></div>
+            </div>
+            <div class="field full">
+              <label for="custom-amount">Or enter another amount (USD)</label>
+              <input id="custom-amount" name="customAmount" type="number" min="1" step="0.01"
+                placeholder="Other amount">
+            </div>
+            <div class="field">
+              <label for="gift-frequency">Giving frequency</label>
+              <select id="gift-frequency" name="frequency">
+                <option value="One-time">One-time</option>
+                <option value="Monthly">Monthly interest</option>
+                <option value="Annual">Annual interest</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="donor-name">Full name</label>
+              <input id="donor-name" name="donorName" autocomplete="name" required placeholder="Your name">
+            </div>
+            <div class="field full">
+              <label for="donor-email">Email address</label>
+              <input id="donor-email" name="donorEmail" type="email" autocomplete="email" required
+                placeholder="you@example.com">
+            </div>
+            <div class="field full">
+              <label for="gift-purpose">Area you'd like to support</label>
+              <select id="gift-purpose" name="purpose">
+                <option value="Descendant support — where most needed">Descendant support — where most needed</option>
+                <option value="Genealogy and descendant family research">Genealogy and descendant family research
+                </option>
+                <option value="Educational opportunities for descendants">Educational opportunities for descendants
+                </option>
+                <option value="Preserving ancestral records and family stories">Preserving ancestral records and family
+                  stories</option>
+              </select>
+            </div>
+            <div class="field full">
+              <label for="donor-note">Message (optional)</label>
+              <textarea id="donor-note" name="donorNote" placeholder="Add a note or question..."></textarea>
+            </div>
+            <div class="field full"><button class="button gold" type="submit">Continue donation inquiry ↗</button></div>
+            <p class="form-note">No payment information is requested here. A secure payment processor and verified
+              donation URL must be connected before online donations can be accepted. Do not claim gifts are
+              tax-deductible until the foundation's status is confirmed.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div>
+        <div class="eyebrow">Start a conversation</div>
+        <h2>Your family story matters.</h2>
+        <p>Descendants and family members can contact the foundation with genealogy questions, information about
+          ancestors, requests to collaborate, or ideas about descendant support. Researchers and potential partners are
+          also welcome to get in touch.</p>
+        <div class="contact-details"><strong>General inquiries</strong><br><a
+            href="mailto:info@thomasjeffersonfamilyfoundation.org">info@thomasjeffersonfamilyfoundation.org</a><br><span
+            style="color:var(--muted)">Replace this sample address if it is not the foundation's active inbox.</span>
+        </div>
+      </div>
+      <form class="contact-form" id="contact-form">
+        <div class="field"><label for="name">Name</label><input id="name" name="name" autocomplete="name" required
+            placeholder="Your name"></div>
+        <div class="field"><label for="email">Email</label><input id="email" name="email" type="email"
+            autocomplete="email" required placeholder="you@example.com"></div>
+        <div class="field full"><label for="subject">Subject</label><input id="subject" name="subject" required
+            placeholder="How can we help?"></div>
+        <div class="field full"><label for="message">Message</label><textarea id="message" name="message" required
+            placeholder="Write your message..."></textarea></div>
+        <div class="field full"><button class="button" type="submit">Prepare email ↗</button></div>
+        <div class="form-note" id="form-note">This demonstration form opens your email application; it does not store or
+          transmit submissions.</div>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-main">
+      <div>
+        <div class="footer-brand">Thomas Jefferson<br>Family Foundation</div>
+        <p>Supporting descendants of people enslaved by Thomas Jefferson and the wider Jefferson family through
+          descendant-centered resources, genealogy, research, education, and ancestral preservation.</p>
+      </div>
+      <div class="footer-col"><strong>Explore</strong><a href="#about">About the foundation</a><a href="#programs">Areas
+          of focus</a><a href="#history">Historical perspective</a><a href="#involved">Get involved</a></div>
+      <div class="footer-col"><strong>Connect</strong><a href="#contact">Contact</a><a
+          href="mailto:info@thomasjeffersonfamilyfoundation.org">Email the foundation</a><a href="#involved">Support the
+          mission</a></div>
+    </div>
+    <div class="footer-bottom"><span>© <span id="year"></span> Thomas Jefferson Family Foundation. All rights
+        reserved.</span><span>Centered on descendants, family history, and meaningful support.</span></div>
+    <div class="disclaimer">Organizational, program, contact, and tax-status details on this draft site must be verified
+      and replaced with the foundation's official information before publication. Do not represent contributions as
+      tax-deductible until the organization's exemption and donation arrangements have been confirmed.</div>
+  </footer>
+
+  <script>
+    const toggle = document.querySelector('.menu-toggle');
+    const nav = document.querySelector('#primary-nav');
+    toggle.addEventListener('click', () => {
+      const open = nav.classList.toggle('open');
+      toggle.setAttribute('aria-expanded', String(open));
+    });
+    nav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+      nav.classList.remove('open');
+      toggle.setAttribute('aria-expanded', 'false');
+    }));
+    document.querySelector('#year').textContent = new Date().getFullYear();
+
+    const amountChoices = [...document.querySelectorAll('input[name="amount"]')];
+    const customAmount = document.querySelector('#custom-amount');
+    amountChoices.forEach(choice => choice.addEventListener('change', () => {
+      if (choice.checked) customAmount.value = '';
+    }));
+    document.querySelector('#clear-amount').addEventListener('click', () => {
+      amountChoices.forEach(choice => {choice.checked = false;});
+      customAmount.value = '';
+    });
+    customAmount.addEventListener('input', () => {
+      if (customAmount.value) amountChoices.forEach(choice => {choice.checked = false;});
+    });
+
+    document.querySelector('#donation-form').addEventListener('submit', event => {
+      event.preventDefault();
+      const data = new FormData(event.currentTarget);
+      const amount = data.get('customAmount') || data.get('amount');
+      if (!amount || Number(amount) <= 0) {
+        document.querySelector('#custom-amount').focus();
+        return;
+      }
+      const subject = encodeURIComponent('Donation inquiry — Thomas Jefferson Family Foundation');
+      const body = encodeURIComponent(
+        `Name: ${data.get('donorName')}\nEmail: ${data.get('donorEmail')}\nIntended amount: $${amount} USD\nFrequency: ${data.get('frequency')}\nArea: ${data.get('purpose')}\n\nMessage: ${data.get('donorNote') || ''}\n\nPlease provide the foundation's verified secure giving instructions.`
+      );
+      window.location.href = `mailto:info@thomasjeffersonfamilyfoundation.org?subject=${subject}&body=${body}`;
+    });
+
+    document.querySelector('#contact-form').addEventListener('submit', event => {
+      event.preventDefault();
+      const data = new FormData(event.currentTarget);
+      const subject = encodeURIComponent(data.get('subject'));
+      const body = encodeURIComponent(`Name: ${data.get('name')}\nEmail: ${data.get('email')}\n\n${data.get('message')}`);
+      window.location.href = `mailto:info@thomasjeffersonfamilyfoundation.org?subject=${subject}&body=${body}`;
+    });
+  </script>
+</body>
+
+</html>
